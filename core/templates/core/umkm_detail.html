@@ -1,0 +1,107 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="bg-light py-5">
+  <div class="container">
+
+    <!-- BREADCRUMB -->
+    <nav aria-label="breadcrumb" class="mb-4">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="{% url 'beranda' %}" class="text-success text-decoration-none">Beranda</a>
+        </li>
+        <li class="breadcrumb-item">
+          <a href="{% url 'umkm_list' %}" class="text-success text-decoration-none">UMKM</a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">
+          Detail Produk
+        </li>
+      </ol>
+    </nav>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-9">
+
+        <article class="card shadow-sm border-0 rounded-4 overflow-hidden">
+
+          <!-- GAMBAR UTAMA -->
+          {% if umkm.gambar %}
+          <div style="height:420px;overflow:hidden;">
+            <img src="/media/{{ umkm.gambar }}"
+                 class="w-100 h-100"
+                 style="object-fit:cover;">
+          </div>
+          {% endif %}
+
+          <div class="card-body p-4 p-md-5">
+
+            <!-- BADGE HARGA -->
+            <div class="mb-3">
+              <span class="badge bg-warning text-dark fs-6">
+                Rp {{ umkm.harga|floatformat:0 }}
+              </span>
+            </div>
+
+            <!-- NAMA PRODUK -->
+            <h2 class="fw-bold mb-3 text-success">
+              {{ umkm.nama_produk }}
+            </h2>
+
+            <hr>
+
+            <!-- DESKRIPSI -->
+            {% if umkm.deskripsi %}
+            <div class="fs-6 lh-lg text-dark mb-4">
+              {{ umkm.deskripsi|linebreaks }}
+            </div>
+            {% else %}
+            <p class="text-muted mb-4">
+              Belum ada deskripsi produk.
+            </p>
+            {% endif %}
+
+            <!-- INFO PENJUAL -->
+            <div class="mt-4 p-3 bg-light rounded-4">
+              <p class="mb-1"><strong>👤 Nama Penjual:</strong></p>
+              <p class="mb-0">
+                {{ umkm.nama_penjual|default:"-"}}
+              </p>
+            </div>
+
+            <div class="mt-3 p-3 bg-light rounded-4">
+              <p class="mb-1"><strong>📞 Kontak:</strong></p>
+              <p class="mb-0">
+                {{ umkm.kontak_penjual|default:"-"}}
+              </p>
+            </div>
+
+            <!-- TOMBOL HUBUNGI VIA WHATSAPP (OPSIONAL & SANGAT BERMANFAAT) -->
+            {% if umkm.kontak_penjual %}
+            <div class="mt-4">
+              <a href="https://wa.me/{{ umkm.kontak_penjual|cut:' ' }}"
+                 class="btn btn-success">
+                <i class="bi bi-whatsapp"></i>
+                Hubungi Penjual
+              </a>
+            </div>
+            {% endif %}
+
+          </div>
+        </article>
+
+        <!-- TOMBOL KEMBALI -->
+        <div class="text-center mt-4">
+          <a href="{% url 'umkm_list' %}" class="btn btn-outline-success">
+            ← Kembali ke Daftar UMKM
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

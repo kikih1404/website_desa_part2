@@ -1,0 +1,20 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% block title %}Hapus Berita{% endblock %}
+
+{% block content %}
+<h3>Hapus Berita</h3>
+
+<p>
+    Apakah Anda yakin ingin menghapus berita:
+    <strong>{{ data.judul }}</strong>?
+</p>
+
+<form method="post">
+    {% csrf_token %}
+
+    <button type="submit" class="btn btn-danger">Ya, Hapus</button>
+    <a href="{% url 'dashboard_berita_list' %}" class="btn btn-secondary">
+        Batal
+    </a>
+</form>
+{% endblock %}

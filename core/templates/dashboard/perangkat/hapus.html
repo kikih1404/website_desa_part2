@@ -1,0 +1,44 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% block content %}
+
+<h3>Hapus Perangkat Desa</h3>
+
+<div class="alert alert-danger">
+  <strong>Peringatan!</strong><br>
+  Data perangkat desa di bawah ini akan dihapus secara permanen.
+</div>
+
+<table class="table table-bordered">
+  <tr>
+    <th>Nama</th>
+    <td>{{ data.nama }}</td>
+  </tr>
+  <tr>
+    <th>Jabatan</th>
+    <td>{{ data.jabatan }}</td>
+  </tr>
+  <tr>
+    <th>Foto</th>
+    <td>
+      {% if data.foto %}
+        <img src="{{ data.foto.url }}" width="120">
+      {% else %}
+        -
+      {% endif %}
+    </td>
+  </tr>
+</table>
+
+<form method="post">
+  {% csrf_token %}
+
+  <a href="{% url 'dashboard_perangkat_list' %}" class="btn btn-secondary">
+    Batal
+  </a>
+
+  <button type="submit" class="btn btn-danger">
+    Ya, Hapus
+  </button>
+</form>
+
+{% endblock %}

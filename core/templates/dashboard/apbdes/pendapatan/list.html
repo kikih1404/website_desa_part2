@@ -1,0 +1,45 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load humanize %}
+
+{% block content %}
+<h4 class="mb-3">APBD Pendapatan Desa</h4>
+
+<a href="{% url 'dashboard_apbd_pendapatan_tambah' %}"
+   class="btn btn-primary btn-sm mb-3">
+  + Tambah Pendapatan
+</a>
+
+<table class="table table-bordered table-striped">
+  <thead class="table-success">
+    <tr>
+      <th>No</th>
+      <th>Tahun</th>
+      <th>Sumber</th>
+      <th>Jumlah</th>
+      <th width="150">Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for d in data %}
+    <tr>
+      <td>{{ forloop.counter }}</td>
+      <td>{{ d.tahun }}</td>
+      <td>{{ d.sumber }}</td>
+      <td>Rp {{ d.jumlah|intcomma }}</td>
+      <td>
+        <a href="{% url 'dashboard_apbd_pendapatan_edit' d.id %}"
+           class="btn btn-warning btn-sm">Edit</a>
+        <a href="{% url 'dashboard_apbd_pendapatan_hapus' d.id %}"
+           class="btn btn-danger btn-sm">Hapus</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="5" class="text-center text-muted">
+        Belum ada data pendapatan
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

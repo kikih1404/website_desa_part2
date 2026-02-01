@@ -1,0 +1,19 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% block content %}
+<h3>Tambah Wisata</h3>
+
+<form method="post" enctype="multipart/form-data">
+{% csrf_token %}
+
+<input name="nama" class="form-control mb-2" placeholder="Nama Wisata" required>
+
+<textarea name="deskripsi" class="form-control mb-2" placeholder="Deskripsi"></textarea>
+
+<input type="date" name="tanggal" class="form-control mb-2">
+
+<input type="file" name="gambar" class="form-control mb-2">
+
+<button class="btn btn-success">Simpan</button>
+<a href="{% url 'dashboard_wisata_list' %}" class="btn btn-secondary">Kembali</a>
+</form>
+{% endblock %}

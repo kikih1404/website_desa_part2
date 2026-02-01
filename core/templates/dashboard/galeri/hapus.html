@@ -1,0 +1,12 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% block content %}
+<h3>Hapus Galeri</h3>
+
+<p>Apakah yakin ingin menghapus <b>{{ data.judul }}</b>?</p>
+
+<form method="post">
+{% csrf_token %}
+<button class="btn btn-danger">Ya, Hapus</button>
+<a href="{% url 'dashboard_galeri_list' %}" class="btn btn-secondary">Batal</a>
+</form>
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends "dashboard/base_dashboard.html" %}
+
+{% block content %}
+<div class="container-fluid">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-0">Proses Pengaduan</h4>
+    <a href="{% url 'dashboard_pengaduan_list' %}" class="btn btn-secondary btn-sm">
+      ← Kembali
+    </a>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+
+      <form method="post">
+        {% csrf_token %}
+
+        <!-- Nama -->
+        <div class="mb-3">
+          <label class="form-label">Nama Pengadu</label>
+          <input type="text" class="form-control" value="{{ pengaduan.nama }}" readonly>
+        </div>
+
+        <!-- Judul -->
+        <div class="mb-3">
+          <label class="form-label">Judul Pengaduan</label>
+          <input type="text" class="form-control" value="{{ pengaduan.judul }}" readonly>
+        </div>
+
+        <!-- Isi -->
+        <div class="mb-3">
+          <label class="form-label">Isi Pengaduan</label>
+          <textarea class="form-control" rows="4" readonly>{{ pengaduan.isi }}</textarea>
+        </div>
+
+        <!-- Status -->
+        <div class="mb-4">
+          <label class="form-label">Status Pengaduan</label>
+          <select name="status" class="form-select" required>
+            <option value="baru" {% if pengaduan.status == "baru" %}selected{% endif %}>
+              Baru
+            </option>
+            <option value="diproses" {% if pengaduan.status == "diproses" %}selected{% endif %}>
+              Diproses
+            </option>
+            <option value="selesai" {% if pengaduan.status == "selesai" %}selected{% endif %}>
+              Selesai
+            </option>
+          </select>
+        </div>
+
+        <!-- Aksi -->
+        <div class="d-flex justify-content-end gap-2">
+          <a href="{% url 'dashboard_pengaduan_detail' pengaduan.id %}" class="btn btn-outline-secondary">
+            Batal
+          </a>
+          <button type="submit" class="btn btn-success">
+            Simpan Status
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+</div>
+{% endblock %}

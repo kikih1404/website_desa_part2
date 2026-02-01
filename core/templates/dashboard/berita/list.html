@@ -1,0 +1,57 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% block title %}Data Berita{% endblock %}
+
+{% block content %}
+<h3>Data Berita</h3>
+
+<a href="{% url 'dashboard_berita_tambah' %}" class="btn btn-primary mb-3">
+    + Tambah Berita
+</a>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>No</th>
+            <th>Judul</th>
+            <th>Kategori</th>
+            <th>Tanggal</th>
+            <th>Penulis</th>
+            <th>Aksi</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for b in data %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ b.judul }}</td>
+            <td>{{ b.kategori }}</td>
+            <td>
+                {% if b.tanggal %}
+                    {{ b.tanggal|date:"d-m-Y" }}
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+            <td>{{ b.penulis }}</td>
+            <td>
+                <a href="{% url 'dashboard_berita_edit' b.id %}"
+                   class="btn btn-warning btn-sm">
+                    Edit
+                </a>
+
+                <a href="{% url 'dashboard_berita_hapus' b.id %}"
+                   class="btn btn-danger btn-sm">
+                    Hapus
+                </a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6" class="text-center">
+                Data berita belum tersedia
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

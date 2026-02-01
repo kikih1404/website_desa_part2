@@ -1,0 +1,198 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block content %}
+
+<div class="container-fluid">
+
+  <!-- JUDUL -->
+  <div class="mb-4">
+    <h3 class="fw-semibold mb-1">Kelola Profil Desa</h3>
+    <p class="text-muted mb-0">Manajemen informasi utama desa</p>
+  </div>
+
+  <div class="row g-4">
+
+    <!-- ================= PROFIL DESA ================= -->
+    <div class="col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+          <span class="fw-semibold">
+            <i class="bi bi-house-fill me-1"></i> Profil Desa
+          </span>
+          <a href="{% url 'dashboard_profil_tambah' %}" class="btn btn-outline-primary btn-sm">
+            Tambah
+          </a>
+        </div>
+
+        <div class="card-body">
+          {% if profil %}
+            <div class="mb-3">
+              <small class="text-muted">Nama Desa</small>
+              <div class="fw-semibold">{{ profil.nama_desa }}</div>
+            </div>
+            <div>
+              <small class="text-muted">Kepala Desa</small>
+              <div>{{ profil.nama_kepala|default:"-" }}</div>
+            </div>
+          {% else %}
+            <p class="text-muted mb-0">Data profil desa belum tersedia.</p>
+          {% endif %}
+        </div>
+
+        {% if profil %}
+        <div class="card-footer bg-white text-end">
+          <a href="{% url 'dashboard_profil_edit' profil.id %}" class="btn btn-warning btn-sm">Edit</a>
+          <a href="{% url 'dashboard_profil_hapus' profil.id %}" class="btn btn-danger btn-sm">Hapus</a>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- ================= PENGATURAN DESA ================= -->
+    <div class="col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+          <span class="fw-semibold">
+            <i class="bi bi-gear-fill me-1"></i> Pengaturan Desa
+          </span>
+          <a href="{% url 'dashboard_pengaturan_tambah' %}" class="btn btn-outline-primary btn-sm">
+            Tambah
+          </a>
+        </div>
+
+        <div class="card-body">
+          {% if pengaturan %}
+            <p class="text-muted mb-0">
+              {{ pengaturan.deskripsi_singkat|truncatewords:18 }}
+            </p>
+          {% else %}
+            <p class="text-muted mb-0">Pengaturan desa belum tersedia.</p>
+          {% endif %}
+        </div>
+
+        {% if pengaturan %}
+        <div class="card-footer bg-white text-end">
+          <a href="{% url 'dashboard_pengaturan_edit' pengaturan.id %}" class="btn btn-warning btn-sm">Edit</a>
+          <a href="{% url 'dashboard_pengaturan_hapus' pengaturan.id %}" class="btn btn-danger btn-sm">Hapus</a>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- ================= VISI MISI ================= -->
+    <div class="col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+          <span class="fw-semibold">
+            <i class="bi bi-eye-fill me-1"></i> Visi & Misi
+          </span>
+          <a href="{% url 'dashboard_visimisi_tambah' %}" class="btn btn-outline-primary btn-sm">
+            Tambah
+          </a>
+        </div>
+
+        <div class="card-body">
+          {% if visi_misi %}
+            <p class="text-muted mb-0">Data visi dan misi sudah tersedia.</p>
+          {% else %}
+            <p class="text-muted mb-0">Visi dan misi belum diisi.</p>
+          {% endif %}
+        </div>
+
+        {% if visi_misi %}
+        <div class="card-footer bg-white text-end">
+          <a href="{% url 'dashboard_visimisi_edit' visi_misi.id %}" class="btn btn-warning btn-sm">Edit</a>
+          <a href="{% url 'dashboard_visimisi_hapus' visi_misi.id %}" class="btn btn-danger btn-sm">Hapus</a>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- ================= LETAK GEOGRAFIS ================= -->
+    <div class="col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+          <span class="fw-semibold">
+            <i class="bi bi-geo-alt-fill me-1"></i> Letak Geografis
+          </span>
+          <a href="{% url 'dashboard_geografis_tambah' %}" class="btn btn-outline-primary btn-sm">
+            Tambah
+          </a>
+        </div>
+
+        <div class="card-body">
+          {% if geografis %}
+            <p class="text-muted mb-0">Data letak geografis sudah tersedia.</p>
+          {% else %}
+            <p class="text-muted mb-0">Data letak geografis belum tersedia.</p>
+          {% endif %}
+        </div>
+
+        {% if geografis %}
+        <div class="card-footer bg-white text-end">
+          <a href="{% url 'dashboard_geografis_edit' geografis.id %}" class="btn btn-warning btn-sm">Edit</a>
+          <a href="{% url 'dashboard_geografis_hapus' geografis.id %}" class="btn btn-danger btn-sm">Hapus</a>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- ================= STRUKTUR ORGANISASI ================= -->
+    <div class="col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+          <span class="fw-semibold">
+            <i class="bi bi-diagram-3-fill me-1"></i> Struktur Organisasi
+          </span>
+          <a href="{% url 'dashboard_struktur_tambah' %}" class="btn btn-outline-primary btn-sm">
+            Tambah
+          </a>
+        </div>
+
+        <div class="card-body">
+          {% for s in struktur_list %}
+            <div class="d-flex justify-content-between align-items-center border rounded px-3 py-2 mb-2">
+              <span>{{ s.judul }}</span>
+              <div class="d-flex gap-1">
+                <a href="{% url 'dashboard_struktur_edit' s.id %}" class="btn btn-warning btn-sm">Edit</a>
+                <a href="{% url 'dashboard_struktur_hapus' s.id %}" class="btn btn-danger btn-sm">Hapus</a>
+              </div>
+            </div>
+          {% empty %}
+            <p class="text-muted mb-0">Belum ada struktur organisasi.</p>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= PETA ADMINISTRATIF ================= -->
+    <div class="col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+          <span class="fw-semibold">
+            <i class="bi bi-map-fill me-1"></i> Peta Administratif
+          </span>
+          <a href="{% url 'dashboard_peta_tambah' %}" class="btn btn-outline-primary btn-sm">
+            Tambah
+          </a>
+        </div>
+
+        <div class="card-body">
+          {% for p in peta_list %}
+            <div class="d-flex justify-content-between align-items-center border rounded px-3 py-2 mb-2">
+              <span>{{ p.judul }}</span>
+              <div class="d-flex gap-1">
+                <a href="{% url 'dashboard_peta_edit' p.id %}" class="btn btn-warning btn-sm">Edit</a>
+                <a href="{% url 'dashboard_peta_hapus' p.id %}" class="btn btn-danger btn-sm">Hapus</a>
+              </div>
+            </div>
+          {% empty %}
+            <p class="text-muted mb-0">Belum ada peta administratif.</p>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

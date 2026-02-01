@@ -1,0 +1,15 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% block content %}
+<h3>Tambah Perangkat Desa</h3>
+
+<form method="post" enctype="multipart/form-data">
+{% csrf_token %}
+
+<input name="nama" class="form-control mb-2" placeholder="Nama" required>
+<input name="jabatan" class="form-control mb-2" placeholder="Jabatan" required>
+<input type="file" name="foto" class="form-control mb-2">
+
+<button class="btn btn-success">Simpan</button>
+<a href="{% url 'dashboard_perangkat_list' %}" class="btn btn-secondary">Kembali</a>
+</form>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="bg-light py-5">
+  <div class="container">
+
+    <!-- HEADER HALAMAN -->
+    <div class="section-header mb-4">
+      <h2>
+        <i class="bi bi-image"></i>
+        Galeri Desa Situhiang
+      </h2>
+    </div>
+
+    <!-- SUBTITLE SEDERHANA (UX WARGA) -->
+    <p class="text-muted mb-5">
+      Dokumentasi kegiatan, pembangunan, dan kehidupan masyarakat Desa Situhiang.
+    </p>
+
+    <!-- GRID GALERI MODERN -->
+    <div class="row g-4">
+
+      {% for g in galeri %}
+      <div class="col-6 col-md-4 col-lg-3">
+
+        <a href="{% url 'galeri_detail' g.id %}" class="text-decoration-none">
+
+          <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden card-hover">
+
+            <!-- WRAPPER GAMBAR (biar rapi semua ukurannya) -->
+            <div style="height:220px;overflow:hidden;">
+              <img src="/media/{{ g.file }}"
+                   class="w-100 h-100"
+                   style="object-fit:cover;">
+            </div>
+
+            <!-- CAPTION SINGKAT -->
+            {% if g.keterangan %}
+            <div class="card-body p-3">
+              <p class="small text-dark mb-0">
+                {{ g.keterangan|truncatewords:12 }}
+              </p>
+            </div>
+            {% endif %}
+
+          </div>
+
+        </a>
+
+      </div>
+
+      {% empty %}
+      <div class="col-12 text-center">
+        <p class="text-muted">Belum ada foto di galeri.</p>
+      </div>
+      {% endfor %}
+
+    </div>
+
+    <!-- TOMBOL KEMBALI -->
+    <div class="text-center mt-5">
+      <a href="{% url 'beranda' %}" class="btn btn-outline-success">
+        ← Kembali ke Beranda
+      </a>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

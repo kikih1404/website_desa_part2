@@ -1,0 +1,182 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="bg-light py-5">
+  <div class="container">
+
+    <div class="section-header mb-4">
+      <h2 class="fw-bold">
+        <i class="bi bi-graph-up me-1"></i>
+        Statistik Penduduk Desa
+      </h2>
+    </div>
+
+    <!-- ============ DROPDOWN TAHUN ============ -->
+    <div class="mb-4">
+      <form method="get" class="d-flex align-items-center gap-3">
+        <label class="fw-semibold">Pilih Tahun:</label>
+        <select name="tahun" class="form-select w-auto" onchange="this.form.submit()">
+          {% for t in tahun_list %}
+            <option value="{{ t }}" {% if t == tahun_dipilih %}selected{% endif %}>
+              {{ t }}
+            </option>
+          {% endfor %}
+        </select>
+      </form>
+    </div>
+
+    {% if penduduk %}
+    <!-- ============ KPI CARD ============ -->
+    <div class="row g-4 mb-5 text-center">
+
+      <div class="col-6 col-md-3">
+        <div class="stat-box p-3 bg-white rounded shadow-sm">
+          <h3 class="fw-bold text-success">{{ penduduk.total }}</h3>
+          <p class="mb-0">Jumlah Penduduk ({{ penduduk.tahun }})</p>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <div class="stat-box p-3 bg-white rounded shadow-sm">
+          <h3 class="fw-bold text-primary">{{ penduduk.laki }}</h3>
+          <p class="mb-0">Laki-laki</p>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <div class="stat-box p-3 bg-white rounded shadow-sm">
+          <h3 class="fw-bold text-danger">{{ penduduk.perempuan }}</h3>
+          <p class="mb-0">Perempuan</p>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <div class="stat-box p-3 bg-white rounded shadow-sm">
+          <h3 class="fw-bold text-warning">{{ penduduk.kk }}</h3>
+          <p class="mb-0">Kartu Keluarga</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ============ BAR CHART ============ -->
+    <div class="row mb-5">
+      <div class="col-lg-12">
+        <div class="card p-4 shadow-sm">
+          <h5 class="fw-bold text-success mb-3">
+            Distribusi Penduduk Tahun {{ penduduk.tahun }}
+          </h5>
+          <canvas id="barChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ DONUT CHART ============ -->
+    <div class="row justify-content-center mb-5">
+      <div class="col-lg-6">
+        <div class="card p-4 shadow-sm">
+          <h5 class="fw-bold text-success mb-3 text-center">
+            Proporsi Laki-laki vs Perempuan ({{ penduduk.tahun }})
+          </h5>
+          <canvas id="donutChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    {% else %}
+      <div class="alert alert-warning text-center">
+        Data statistik penduduk belum tersedia.
+      </div>
+    {% endif %}
+
+    <!-- ============ TREN SEMUA TAHUN ============ -->
+    <div class="row mb-5">
+      <div class="col-lg-12">
+        <div class="card p-4 shadow-sm">
+          <h5 class="fw-bold text-success mb-3">
+            Tren Jumlah Penduduk per Tahun
+          </h5>
+          <canvas id="trendChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-4">
+      <a href="{% url 'beranda' %}" class="btn btn-outline-success">
+        ← Kembali ke Beranda
+      </a>
+    </div>
+
+  </div>
+</section>
+
+{% if penduduk %}
+  {{ penduduk|json_script:"pendudukData" }}
+{% else %}
+  {{ "{}"|json_script:"pendudukData" }}
+{% endif %}
+
+{{ penduduk_tren|json_script:"trenData" }}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const penduduk = JSON.parse(
+  document.getElementById('pendudukData').textContent
+);
+const tren = JSON.parse(
+  document.getElementById('trenData').textContent
+);
+
+/* -------- BAR CHART -------- */
+if (penduduk.laki !== undefined) {
+  new Chart(document.getElementById('barChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Laki-laki','Perempuan','Kartu Keluarga'],
+      datasets: [{
+        data: [penduduk.laki, penduduk.perempuan, penduduk.kk],
+        backgroundColor: ['#007049','#f7b32b','#0d6efd'],
+        borderRadius: 6
+      }]
+    },
+    options: { responsive: true }
+  });
+
+  /* -------- DONUT CHART -------- */
+  new Chart(document.getElementById('donutChart'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Laki-laki','Perempuan'],
+      datasets: [{
+        data: [penduduk.laki, penduduk.perempuan],
+        backgroundColor: ['#007049','#f7b32b']
+      }]
+    }
+  });
+}
+
+/* -------- TREN PER TAHUN -------- */
+const tahun = tren.map(t => t.tahun);
+const total = tren.map(t => t.total);
+
+new Chart(document.getElementById('trendChart'), {
+  type: 'line',
+  data: {
+    labels: tahun,
+    datasets: [{
+      label: 'Total Penduduk',
+      data: total,
+      tension: 0.3,
+      fill: true,
+      backgroundColor: 'rgba(0,112,73,0.08)',
+      borderColor: '#007049'
+    }]
+  },
+  options: { responsive: true }
+});
+</script>
+
+{% endblock %}

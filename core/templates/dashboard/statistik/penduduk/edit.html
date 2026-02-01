@@ -1,0 +1,39 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block content %}
+
+<h4 class="mb-4">Edit Data Penduduk</h4>
+
+<form method="post" class="card shadow-sm p-4">
+  {% csrf_token %}
+
+  <div class="row">
+    <div class="col-md-3 mb-3">
+      <label class="form-label">Tahun</label>
+      <input type="number" name="tahun" value="{{ data.tahun }}" class="form-control" required>
+    </div>
+    <div class="col-md-3 mb-3">
+      <label class="form-label">Total</label>
+      <input type="number" name="total" value="{{ data.total }}" class="form-control" required>
+    </div>
+    <div class="col-md-3 mb-3">
+      <label class="form-label">Laki-laki</label>
+      <input type="number" name="laki" value="{{ data.laki }}" class="form-control" required>
+    </div>
+    <div class="col-md-3 mb-3">
+      <label class="form-label">Perempuan</label>
+      <input type="number" name="perempuan" value="{{ data.perempuan }}" class="form-control" required>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Jumlah KK</label>
+    <input type="number" name="kk" value="{{ data.kk }}" class="form-control" required>
+  </div>
+
+  <div class="d-flex gap-2">
+    <button class="btn btn-warning">Update</button>
+    <a href="{% url 'dashboard_statistik_list' %}" class="btn btn-secondary">Kembali</a>
+  </div>
+</form>
+
+{% endblock %}

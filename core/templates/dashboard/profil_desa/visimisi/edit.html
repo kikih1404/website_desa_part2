@@ -1,0 +1,17 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block content %}
+<h4>Visi & Misi Desa</h4>
+
+<form method="post">
+{% csrf_token %}
+
+<label>Visi</label>
+<textarea name="visi" class="form-control mb-2" rows="3">{{ data.visi|default:'' }}</textarea>
+
+<label>Misi</label>
+<textarea name="misi" class="form-control mb-3" rows="4">{{ data.misi|default:'' }}</textarea>
+
+<button class="btn btn-primary">Simpan</button>
+<a href="{% url 'dashboard_profil_desa' %}" class="btn btn-secondary">Kembali</a>
+</form>
+{% endblock %}

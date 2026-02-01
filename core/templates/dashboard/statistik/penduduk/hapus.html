@@ -1,0 +1,21 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block content %}
+
+<h4 class="mb-4 text-danger">Hapus Data Penduduk</h4>
+
+<div class="card shadow-sm p-4">
+  <p>
+    Apakah Anda yakin ingin menghapus data penduduk tahun
+    <strong>{{ data.tahun }}</strong>?
+  </p>
+
+  <form method="post">
+    {% csrf_token %}
+    <button class="btn btn-danger">Ya, Hapus</button>
+    <a href="{% url 'dashboard_statistik_list' %}" class="btn btn-secondary">
+      Batal
+    </a>
+  </form>
+</div>
+
+{% endblock %}

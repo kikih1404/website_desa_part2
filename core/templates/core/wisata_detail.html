@@ -1,0 +1,112 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="bg-light py-5">
+  <div class="container">
+
+    <!-- BREADCRUMB -->
+    <nav aria-label="breadcrumb" class="mb-4">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="{% url 'beranda' %}" class="text-success text-decoration-none">Beranda</a>
+        </li>
+        <li class="breadcrumb-item">
+          <a href="{% url 'wisata_list' %}" class="text-success text-decoration-none">Wisata</a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">
+          Detail Destinasi
+        </li>
+      </ol>
+    </nav>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-9">
+
+        <article class="card shadow-sm border-0 rounded-4 overflow-hidden">
+
+          <!-- GAMBAR UTAMA -->
+          {% if wisata.gambar %}
+          <div style="height:420px;overflow:hidden;">
+            <img src="/media/{{ wisata.gambar }}"
+                 class="w-100 h-100"
+                 style="object-fit:cover;">
+          </div>
+          {% endif %}
+
+          <div class="card-body p-4 p-md-5">
+
+            <!-- BADGE KATEGORI / LOKASI (jika ada) -->
+            <div class="d-flex flex-wrap gap-2 mb-3 align-items-center">
+              {% if wisata.kategori %}
+              <span class="badge bg-success">
+                {{ wisata.kategori }}
+              </span>
+              {% endif %}
+
+              {% if wisata.lokasi %}
+              <span class="text-muted small">
+                <i class="bi bi-geo-alt"></i>
+                {{ wisata.lokasi }}
+              </span>
+              {% endif %}
+            </div>
+
+            <!-- NAMA WISATA -->
+            <h2 class="fw-bold mb-3 text-success">
+              {{ wisata.nama }}
+            </h2>
+
+            <hr>
+
+            <!-- DESKRIPSI LENGKAP -->
+            {% if wisata.deskripsi %}
+            <div class="fs-6 lh-lg text-dark mb-4">
+              {{ wisata.deskripsi|linebreaks }}
+            </div>
+            {% else %}
+            <p class="text-muted mb-4">
+              Deskripsi destinasi belum tersedia.
+            </p>
+            {% endif %}
+
+            <!-- INFORMASI TAMBAHAN (OPSIONAL) -->
+            {% if wisata.alamat %}
+            <div class="mt-4 p-3 bg-light rounded-4">
+              <p class="mb-1"><strong>📍 Alamat:</strong></p>
+              <p class="mb-0">{{ wisata.alamat }}</p>
+            </div>
+            {% endif %}
+
+            {% if wisata.kontak %}
+            <div class="mt-3 p-3 bg-light rounded-4">
+              <p class="mb-1"><strong>📞 Kontak:</strong></p>
+              <p class="mb-0">{{ wisata.kontak }}</p>
+            </div>
+            {% endif %}
+
+            {% if wisata.maps_embed %}
+            <div class="mt-4">
+              <p class="mb-2 fw-semibold">🗺️ Lokasi di Peta:</p>
+              {{ wisata.maps_embed|safe }}
+            </div>
+            {% endif %}
+
+          </div>
+        </article>
+
+        <!-- TOMBOL KEMBALI -->
+        <div class="text-center mt-4">
+          <a href="{% url 'wisata_list' %}" class="btn btn-outline-success">
+            ← Kembali ke Daftar Wisata
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,153 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<!-- ================= HEADER ================= -->
+<section class="bg-light py-5">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-2">Profil Desa</h2>
+    <p class="text-muted mb-0">
+      Mengenal lebih dekat Desa {{ profil.nama_desa }}
+    </p>
+  </div>
+</section>
+
+<!-- ================= PROFIL UTAMA ================= -->
+<section class="py-5">
+  <div class="container">
+    <div class="row align-items-center g-4">
+
+      <div class="col-md-4 text-center">
+        {% if profil.foto %}
+          <img src="{{ profil.foto.url }}" class="img-fluid rounded shadow-sm mb-3" alt="Profil Desa">
+        {% else %}
+          <img src="{% static 'core/images/default-desa.jpg' %}" class="img-fluid rounded shadow-sm mb-3">
+        {% endif %}
+      </div>
+
+      <div class="col-md-8">
+        <h4 class="fw-bold">{{ profil.nama_desa }}</h4>
+        {% if profil.nama_kepala %}
+          <p class="text-muted mb-2">
+            Kepala Desa: <strong>{{ profil.nama_kepala }}</strong>
+          </p>
+        {% endif %}
+        <p style="text-align: justify;">
+          {{ profil.sambutan|linebreaks }}
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= VISI & MISI ================= -->
+{% if visi_misi %}
+<section class="bg-white py-5">
+  <div class="container">
+    <div class="row g-4">
+
+      <div class="col-md-6">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h5 class="fw-bold mb-3">
+              <i class="bi bi-eye-fill text-success"></i> Visi Desa
+            </h5>
+            <p>{{ visi_misi.visi|linebreaks }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h5 class="fw-bold mb-3">
+              <i class="bi bi-list-check text-success"></i> Misi Desa
+            </h5>
+            <p>{{ visi_misi.misi|linebreaks }}</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ================= LETAK GEOGRAFIS ================= -->
+{% if letak %}
+<section class="bg-light py-5">
+  <div class="container">
+    <h4 class="fw-bold mb-3">
+      <i class="bi bi-geo-alt-fill text-success"></i> Letak Geografis
+    </h4>
+
+    <p style="text-align: justify;">
+      {{ letak.deskripsi|linebreaks }}
+    </p>
+
+    {% if letak.link_maps %}
+    <div class="ratio ratio-16x9 mt-3">
+      {{ letak.link_maps|safe }}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+<!-- ================= STRUKTUR ORGANISASI ================= -->
+{% if struktur_list %}
+<section class="bg-white py-5">
+  <div class="container">
+    <h4 class="fw-bold mb-4">
+      <i class="bi bi-diagram-3-fill text-success"></i> Struktur Organisasi
+    </h4>
+
+    <div class="row g-3">
+      {% for s in struktur_list %}
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+          <div class="card-body text-center">
+            <p class="fw-semibold">{{ s.judul }}</p>
+            <a href="{{ s.file_struktur.url }}" target="_blank" class="btn btn-outline-success btn-sm">
+              Lihat Struktur
+            </a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+{% endif %}
+
+<!-- ================= PETA ADMINISTRATIF ================= -->
+{% if peta_list %}
+<section class="bg-light py-5">
+  <div class="container">
+    <h4 class="fw-bold mb-4">
+      <i class="bi bi-map-fill text-success"></i> Peta Administratif
+    </h4>
+
+    <div class="row g-3">
+      {% for p in peta_list %}
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+          <div class="card-body text-center">
+            <p class="fw-semibold">{{ p.judul }}</p>
+            <a href="{{ p.file_peta.url }}" target="_blank" class="btn btn-outline-primary btn-sm">
+              Lihat Peta
+            </a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+{% endif %}
+
+{% endblock %}

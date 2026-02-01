@@ -1,0 +1,18 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block content %}
+<h4>Letak Geografis</h4>
+
+<form method="post">
+{% csrf_token %}
+
+<label>Deskripsi Letak Geografis</label>
+<textarea name="deskripsi" class="form-control mb-2">{{ data.deskripsi|default:'' }}</textarea>
+
+<label>Link Google Maps</label>
+<input name="link_maps" class="form-control mb-3"
+       value="{{ data.link_maps|default:'' }}">
+
+<button class="btn btn-primary">Simpan</button>
+<a href="{% url 'dashboard_profil_desa' %}" class="btn btn-secondary">Kembali</a>
+</form>
+{% endblock %}

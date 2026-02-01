@@ -1,0 +1,98 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="bg-light py-5">
+  <div class="container">
+
+    <!-- HEADER HALAMAN -->
+    <div class="section-header mb-4">
+      <h2>
+        <i class="bi bi-geo-alt-fill"></i>
+        Wisata Desa Situhiang
+      </h2>
+    </div>
+
+    <!-- SUBTITLE (UX WARGA & PENGUNJUNG) -->
+    <p class="text-muted mb-5">
+      Destinasi wisata alam, budaya, dan edukasi unggulan Desa Situhiang.
+      Temukan tempat terbaik untuk berkunjung bersama keluarga.
+    </p>
+
+    <!-- GRID WISATA -->
+    <div class="row g-4">
+
+      {% for w in wisata %}
+      <div class="col-md-6 col-lg-4">
+
+        <a href="{% url 'wisata_detail' w.id %}" class="text-decoration-none">
+
+          <div class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden card-hover">
+
+            <!-- GAMBAR DESTINASI -->
+            {% if w.gambar %}
+            <div style="height:230px;overflow:hidden;">
+              <img src="/media/{{ w.gambar }}"
+                   class="w-100 h-100"
+                   style="object-fit:cover;">
+            </div>
+            {% endif %}
+
+            <div class="card-body">
+
+              <!-- NAMA WISATA -->
+              <h5 class="fw-bold text-success mb-2">
+                {{ w.nama }}
+              </h5>
+
+              <!-- DESKRIPSI RINGKAS -->
+              <p class="small text-muted mb-3">
+                {{ w.deskripsi|truncatewords:25 }}
+              </p>
+
+              <!-- KATEGORI (jika ada di model Anda nanti) -->
+              {% if w.kategori %}
+              <span class="badge bg-success mb-2">
+                {{ w.kategori }}
+              </span>
+              {% endif %}
+
+              <div class="mt-3 d-flex justify-content-between align-items-center">
+                <span class="small text-success fw-semibold">
+                  Lihat detail →
+                </span>
+
+                {% if w.lokasi %}
+                <span class="small text-muted">
+                  <i class="bi bi-geo-alt"></i> {{ w.lokasi }}
+                </span>
+                {% endif %}
+              </div>
+
+            </div>
+          </div>
+
+        </a>
+
+      </div>
+
+      {% empty %}
+      <div class="col-12 text-center">
+        <p class="text-muted">Belum ada data wisata tersedia.</p>
+      </div>
+      {% endfor %}
+
+    </div>
+
+    <!-- TOMBOL KEMBALI -->
+    <div class="text-center mt-5">
+      <a href="{% url 'beranda' %}" class="btn btn-outline-success">
+        ← Kembali ke Beranda
+      </a>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

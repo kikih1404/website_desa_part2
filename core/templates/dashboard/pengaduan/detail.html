@@ -1,0 +1,57 @@
+{% extends "dashboard/base_dashboard.html" %}
+
+{% block content %}
+<div class="container-fluid">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-0">Detail Pengaduan Masyarakat</h4>
+    <a href="{% url 'dashboard_pengaduan_list' %}" class="btn btn-secondary btn-sm">
+      ← Kembali
+    </a>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+
+      <table class="table table-borderless mb-4">
+        <tr>
+          <th width="220">Nama Pengirim</th>
+          <td>{{ pengaduan.nama }}</td>
+        </tr>
+        <tr>
+          <th>Email</th>
+          <td>{{ pengaduan.email|default:"-" }}</td>
+        </tr>
+        <tr>
+          <th>No. Telepon</th>
+          <td>{{ pengaduan.telepon|default:"-" }}</td>
+        </tr>
+        <tr>
+          <th>Judul Pesan</th>
+          <td>{{ pengaduan.judul }}</td>
+        </tr>
+        <tr>
+          <th>Isi Pesan</th>
+          <td style="white-space: pre-line;">
+            {{ pengaduan.isi }}
+          </td>
+        </tr>
+        <tr>
+          <th>Tanggal Masuk</th>
+          <td>{{ pengaduan.created_at|date:"d M Y H:i" }}</td>
+        </tr>
+      </table>
+
+      <div class="d-flex gap-2">
+        <a href="{% url 'dashboard_pengaduan_hapus' pengaduan.id %}" 
+           class="btn btn-danger"
+           onclick="return confirm('Yakin ingin menghapus pesan ini?')">
+          Hapus Pesan
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="bg-light py-5">
+  <div class="container">
+
+    <!-- BREADCRUMB -->
+    <nav aria-label="breadcrumb" class="mb-4">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="{% url 'beranda' %}" class="text-success text-decoration-none">Beranda</a>
+        </li>
+        <li class="breadcrumb-item">
+          <a href="{% url 'galeri_list' %}" class="text-success text-decoration-none">Galeri</a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">
+          Detail Foto
+        </li>
+      </ol>
+    </nav>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-9">
+
+        <article class="card shadow-sm border-0 rounded-4 overflow-hidden">
+
+          <!-- GAMBAR UTAMA -->
+          {% if galeri.file %}
+          <div style="max-height:520px;overflow:hidden;">
+            <img src="/media/{{ galeri.file }}"
+                 class="w-100"
+                 style="object-fit:cover;">
+          </div>
+          {% endif %}
+
+          <div class="card-body p-4 p-md-5">
+
+            <!-- META INFORMASI -->
+            <div class="d-flex flex-wrap gap-2 mb-3 align-items-center">
+              {% if galeri.kategori %}
+              <span class="badge bg-success">
+                {{ galeri.kategori }}
+              </span>
+              {% endif %}
+
+              {% if galeri.tanggal %}
+              <span class="text-muted small">
+                <i class="bi bi-calendar-event"></i>
+                {{ galeri.tanggal }}
+              </span>
+              {% endif %}
+            </div>
+
+            <!-- JUDUL / KETERANGAN -->
+            {% if galeri.keterangan %}
+            <h4 class="fw-bold mb-3">
+              {{ galeri.keterangan }}
+            </h4>
+            {% endif %}
+
+            <hr>
+
+            <!-- DESKRIPSI (JIKA ADA) -->
+            {% if galeri.deskripsi %}
+            <div class="fs-6 lh-lg text-dark">
+              {{ galeri.deskripsi|linebreaks }}
+            </div>
+            {% else %}
+            <p class="text-muted">
+              Dokumentasi kegiatan Desa Situhiang.
+            </p>
+            {% endif %}
+
+          </div>
+        </article>
+
+        <!-- TOMBOL KEMBALI -->
+        <div class="text-center mt-4">
+          <a href="{% url 'galeri_list' %}" class="btn btn-outline-success">
+            ← Kembali ke Galeri
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

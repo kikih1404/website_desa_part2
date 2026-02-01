@@ -1,0 +1,44 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% block title %}Edit Berita{% endblock %}
+
+{% block content %}
+<h3>Edit Berita</h3>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label>Judul</label>
+        <input type="text" name="judul" class="form-control"
+               value="{{ data.judul }}" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Kategori</label>
+        <input type="text" name="kategori" class="form-control"
+               value="{{ data.kategori }}" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Tanggal</label>
+        <input type="datetime-local" name="tanggal" class="form-control"
+               value="{{ data.tanggal|date:'Y-m-d\\TH:i' }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Gambar (biarkan kosong jika tidak diganti)</label><br>
+        {% if data.gambar %}
+            <img src="{{ data.gambar.url }}" width="120" class="mb-2"><br>
+        {% endif %}
+        <input type="file" name="gambar" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label>Isi Berita</label>
+        <textarea name="isi" class="form-control" rows="5" required>{{ data.isi }}</textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Update</button>
+    <a href="{% url 'dashboard_berita_list' %}" class="btn btn-secondary">Kembali</a>
+</form>
+{% endblock %}

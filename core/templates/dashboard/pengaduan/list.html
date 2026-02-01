@@ -1,0 +1,40 @@
+{% extends "dashboard/base_dashboard.html" %}
+
+{% block content %}
+<h4 class="mb-4">Pengaduan Masyarakat</h4>
+
+<table class="table table-bordered table-striped">
+  <thead>
+    <tr>
+      <th>No</th>
+      <th>Nama</th>
+      <th>Judul</th>
+      <th>Tanggal</th>
+      <th>Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for p in data_pengaduan %}
+    <tr>
+      <td>{{ forloop.counter }}</td>
+      <td>{{ p.nama }}</td>
+      <td>{{ p.judul }}</td>
+      <td>{{ p.created_at|date:"d M Y" }}</td>
+      <td>
+        <a href="{% url 'dashboard_pengaduan_detail' p.id %}" class="btn btn-sm btn-info">
+          Detail
+        </a>
+        <a href="{% url 'dashboard_pengaduan_hapus' p.id %}" class="btn btn-sm btn-danger"
+           onclick="return confirm('Yakin ingin menghapus pengaduan ini?')">
+          Hapus
+        </a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="5" class="text-center">Belum ada pengaduan</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

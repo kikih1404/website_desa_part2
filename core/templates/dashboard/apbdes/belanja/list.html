@@ -1,0 +1,48 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load humanize %}
+{% block content %}
+
+<h4 class="mb-3">APBD Belanja Desa</h4>
+
+<a href="{% url 'dashboard_apbd_belanja_tambah' %}"
+   class="btn btn-primary btn-sm mb-3">
+  + Tambah Belanja
+</a>
+
+<table class="table table-bordered table-striped">
+  <thead class="table-danger">
+    <tr>
+      <th>No</th>
+      <th>Tahun</th>
+      <th>Bidang</th>
+      <th>Jumlah</th>
+      <th>%</th>
+      <th width="150">Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for d in data %}
+    <tr>
+      <td>{{ forloop.counter }}</td>
+      <td>{{ d.tahun }}</td>
+      <td>{{ d.bidang }}</td>
+      <td>Rp {{ d.jumlah|intcomma }}</td>
+      <td>{{ d.persentase }}%</td>
+      <td>
+        <a href="{% url 'dashboard_apbd_belanja_edit' d.id %}"
+           class="btn btn-warning btn-sm">Edit</a>
+        <a href="{% url 'dashboard_apbd_belanja_hapus' d.id %}"
+           class="btn btn-danger btn-sm">Hapus</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="6" class="text-center text-muted">
+        Belum ada data belanja
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

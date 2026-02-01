@@ -1,0 +1,475 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% load humanize %}
+
+{% block content %}
+
+<!-- ================= HERO ================= -->
+<section class="hero-section">
+  <div class="hero-overlay">
+    <div class="container text-center">
+      <h1 class="fw-bold text-white">Website Resmi Desa Situhiang</h1>
+      <p class="text-white">Kecamatan Pagelaran, Kabupaten Cianjur</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= JELAJAHI DESA ================= -->
+<section class="py-4 bg-white">
+  <div class="container">
+    <div class="section-header mb-4">
+      <h2 class="fw-bold fs-4">
+        <i class="bi bi-compass-fill"></i> Jelajahi Desa
+      </h2>
+    </div>
+
+    <div class="row g-3 text-center">
+
+      <div class="col-3 col-sm-3 col-md-2 col-lg-2 d-flex">
+        <a href="{% url 'profil_desa' %}"class="menu-card w-100">
+          <div class="menu-icon"><i class="bi bi-house-door-fill"></i></div>
+          <p>Profil Desa</p>
+        </a>
+      </div>
+
+      <div class="col-3 col-sm-3 col-md-2 col-lg-2 d-flex">
+        <a href="{% url 'statistik' %}" class="menu-card w-100">
+          <div class="menu-icon"><i class="bi bi-graph-up"></i></div>
+          <p>Statistik</p>
+        </a>
+      </div>
+
+      <div class="col-3 col-sm-3 col-md-2 col-lg-2 d-flex">
+        <a href="{% url 'berita_list' %}" class="menu-card w-100">
+          <div class="menu-icon"><i class="bi bi-newspaper"></i></div>
+          <p>Berita</p>
+        </a>
+      </div>
+
+      <div class="col-3 col-sm-3 col-md-2 col-lg-2 d-flex">
+        <a href="{% url 'galeri_list' %}" class="menu-card w-100">
+          <div class="menu-icon"><i class="bi bi-image"></i></div>
+          <p>Galeri</p>
+        </a>
+      </div>
+
+       <div class="col-3 col-sm-3 col-md-2 col-lg-2 d-flex">
+        <a href="{% url 'kontak' %}" class="menu-card w-100">
+          <div class="menu-icon"><i class="bi bi-telephone-fill"></i></div>
+          <p>Kontak</p>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= SAMBUTAN KADES ================= -->
+<section id="profil" class="py-5 bg-light">
+  <div class="container">
+
+    <div class="section-header mb-4 d-flex justify-content-between align-items-center">
+      <h2 class="fw-bold fs-4">
+        <i class="bi bi-person-badge"></i>
+        Sambutan Kepala Desa
+      </h2>
+    </div>
+
+    <div class="card p-4 shadow-sm rounded-4 border-0">
+      <div class="row align-items-center">
+
+        <div class="col-md-4 text-center mb-3 mb-md-0">
+          {% if profil.foto %}
+          <img src="/media/{{ profil.foto }}"
+               class="img-fluid rounded-circle border border-5 border-success p-1"
+               style="width:200px;height:200px;object-fit:cover;">
+          {% endif %}
+        </div>
+
+        <div class="col-md-8">
+          <h5 class="fw-bold text-success">{{ profil.nama_kepala }}</h5>
+          <blockquote class="blockquote fst-italic">
+            <p class="mb-0">
+              {{ profil.sambutan|truncatewords:45 }}
+            </p>
+          </blockquote>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PERANGKAT DESA ================= -->
+<section class="py-5 bg-white">
+  <div class="container">
+
+    <div class="section-header mb-4 d-flex justify-content-between align-items-center">
+      <h2 class="fw-bold fs-4">
+        <i class="bi bi-people-fill"></i> Perangkat Desa
+      </h2>
+      <a href="{% url 'perangkat_list' %}" class="btn btn-outline-success btn-sm">
+        Lihat Selengkapnya
+      </a>
+    </div>
+
+    <div class="swiper mySwiper">
+      <div class="swiper-wrapper">
+
+        {% for p in perangkat %}
+        <div class="swiper-slide">
+          <a href="{% url 'perangkat_detail' p.id %}">
+            <div class="card text-center h-100 shadow-sm border-0 rounded-4">
+              <div class="card-img-top-wrapper bg-light p-4">
+                <img src="/media/{{ p.foto }}"
+                     style="width:140px;height:140px;object-fit:cover;
+                            border-radius:50%;border:3px solid #198754;">
+              </div>
+              <div class="card-body">
+                <h6 class="fw-bold">{{ p.jabatan }}</h6>
+                <p class="text-muted small">{{ p.nama }}</p>
+              </div>
+            </div>
+          </a>
+        </div>
+        {% endfor %}
+
+      </div>
+      <div class="swiper-pagination"></div>
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-button-next"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATISTIK ================= -->
+<section id="statistik" class="py-5 bg-light">
+  <div class="container">
+
+    <div class="section-header mb-4 d-flex justify-content-between align-items-center">
+      <h2 class="fw-bold fs-4 mb-0">
+        <i class="bi bi-graph-up me-1"></i>
+        Statistik Penduduk
+      </h2>
+      <a href="{% url 'statistik' %}" class="btn btn-outline-success btn-sm">
+        Lihat Detail Statistik
+      </a>
+    </div>
+
+    <div class="row g-3 text-center">
+
+      <!-- TOTAL -->
+      <div class="col-6 col-md-3">
+        <div class="stat-box p-3 rounded-4 bg-white shadow-sm h-100">
+          <h3 class="fw-bold text-success mb-1">
+            {{ penduduk.total|default:"0" }}
+          </h3>
+          <p class="mb-0 text-muted">Jumlah Penduduk</p>
+        </div>
+      </div>
+
+      <!-- LAKI -->
+      <div class="col-6 col-md-3">
+        <div class="stat-box p-3 rounded-4 bg-white shadow-sm h-100">
+          <h3 class="fw-bold text-primary mb-1">
+            {{ penduduk.laki|default:"0" }}
+          </h3>
+          <p class="mb-0 text-muted">Laki-laki</p>
+        </div>
+      </div>
+
+      <!-- PEREMPUAN -->
+      <div class="col-6 col-md-3">
+        <div class="stat-box p-3 rounded-4 bg-white shadow-sm h-100">
+          <h3 class="fw-bold text-danger mb-1">
+            {{ penduduk.perempuan|default:"0" }}
+          </h3>
+          <p class="mb-0 text-muted">Perempuan</p>
+        </div>
+      </div>
+
+      <!-- KK -->
+      <div class="col-6 col-md-3">
+        <div class="stat-box p-3 rounded-4 bg-white shadow-sm h-100">
+          <h3 class="fw-bold text-warning mb-1">
+            {{ penduduk.kk|default:"0" }}
+          </h3>
+          <p class="mb-0 text-muted">Kartu Keluarga</p>
+        </div>
+      </div>
+
+    </div>
+
+    {% if penduduk %}
+      <p class="text-muted text-center mt-3 small">
+        Data statistik tahun {{ penduduk.tahun }}
+      </p>
+    {% endif %}
+
+  </div>
+</section>
+
+
+<!-- ================= APBDES RINGKAS ================= -->
+<section class="py-5 bg-light">
+  <div class="container">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h3 class="fw-bold">
+        <i class="bi bi-cash-stack text-success"></i>
+        Ringkasan APBDes {{ tahun_terbaru }}
+      </h3>
+      <a href="{% url 'apbdes' %}" class="btn btn-outline-success btn-sm">
+        Lihat Detail APBDes
+      </a>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- ===== PENDAPATAN ===== -->
+      <div class="col-lg-6">
+        <div class="card shadow-sm border-0 rounded-4 h-100">
+          <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="fw-bold text-success mb-0">
+                Pendapatan Desa
+              </h5>
+              <span class="badge bg-success bg-opacity-10 text-success">
+                {{ tahun_terbaru }}
+              </span>
+            </div>
+
+            <ul class="list-group list-group-flush">
+              {% for p in apbd_pendapatan %}
+              <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                <span>{{ p.sumber }}</span>
+                <strong class="text-success">
+                  Rp {{ p.jumlah|intcomma }}
+                </strong>
+              </li>
+              {% empty %}
+              <li class="list-group-item text-muted px-0">
+                Data pendapatan belum tersedia
+              </li>
+              {% endfor %}
+            </ul>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== BELANJA ===== -->
+      <div class="col-lg-6">
+        <div class="card shadow-sm border-0 rounded-4 h-100">
+          <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="fw-bold text-danger mb-0">
+                Belanja Desa
+              </h5>
+              <span class="badge bg-danger bg-opacity-10 text-danger">
+                {{ tahun_terbaru }}
+              </span>
+            </div>
+
+            <ul class="list-group list-group-flush">
+              {% for b in apbd_belanja %}
+              <li class="list-group-item px-0">
+                <div class="d-flex justify-content-between">
+                  <strong>{{ b.bidang }}</strong>
+                  <span class="text-danger">
+                    Rp {{ b.jumlah|intcomma }}
+                  </span>
+                </div>
+                <small class="text-muted">
+                  {{ b.persentase }}% dari total belanja
+                </small>
+              </li>
+              {% empty %}
+              <li class="list-group-item text-muted px-0">
+                Data belanja belum tersedia
+              </li>
+              {% endfor %}
+            </ul>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================= BERITA ================= -->
+<section id="berita" class="py-5 bg-light">
+  <div class="container">
+
+    <div class="section-header mb-4 d-flex justify-content-between align-items-center">
+      <h2 class="fw-bold fs-4">
+        <i class="bi bi-newspaper"></i>
+        Berita Desa
+      </h2>
+      <a href="{% url 'berita_list' %}" class="btn btn-outline-success btn-sm">
+        Lihat Semua Berita
+      </a>
+    </div>
+
+    <div class="swiper berita-swiper">
+      <div class="swiper-wrapper">
+
+        {% for b in berita %}
+        <div class="swiper-slide">
+          <a href="{% url 'berita_detail' b.id %}">
+            <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+              <img src="/media/{{ b.gambar }}"
+                   style="height:180px;object-fit:cover;">
+              <div class="card-body">
+                <h6 class="fw-bold">{{ b.judul }}</h6>
+                <p class="text-muted small">{{ b.tanggal }}</p>
+                <p>{{ b.isi|truncatewords:20 }}</p>
+              </div>
+            </div>
+          </a>
+        </div>
+        {% endfor %}
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALERI ================= -->
+<section id="galeri" class="py-5 bg-white">
+  <div class="container">
+
+    <div class="section-header mb-4 d-flex justify-content-between align-items-center">
+      <h2 class="fw-bold fs-4">
+        <i class="bi bi-image"></i>
+        Galeri Desa
+      </h2>
+      <a href="{% url 'galeri_list' %}" class="btn btn-outline-success btn-sm">
+        Lihat Semua Galeri
+      </a>
+    </div>
+
+    <div class="row g-3">
+      {% for g in galeri %}
+      <div class="col-4">
+        <a href="{% url 'galeri_detail' g.id %}">
+          <img src="/media/{{ g.file }}"
+               class="img-fluid rounded-4 shadow-sm">
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ================= POTENSI DESA ================= -->
+<section id="potensi" class="py-5 bg-light">
+  <div class="container">
+
+    <div class="section-header mb-4 d-flex justify-content-between align-items-center">
+      <h2 class="fw-bold fs-4">
+        <i class="bi bi-tree me-2"></i>
+        Potensi Desa
+      </h2>
+      <a href="{% url 'potensi_list' %}" class="btn btn-outline-success btn-sm">
+        Lihat Semua Potensi
+      </a>
+    </div>
+
+    <div class="row g-4">
+      {% for p in potensi %}
+      <div class="col-md-4">
+        <a href="{% url 'potensi_detail' p.id %}">
+          <div class="card shadow-sm border-0 rounded-4">
+            <img src="/media/{{ p.gambar }}"
+                 style="height:200px;object-fit:cover;">
+            <div class="card-body">
+              <h6 class="fw-bold text-success">{{ p.judul }}</h6>
+              <p class="small">{{ p.deskripsi|truncatewords:25 }}</p>
+            </div>
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ================= WISATA DESA ================= -->
+<section id="wisata" class="py-5 bg-white">
+  <div class="container">
+
+    <div class="section-header mb-4 d-flex justify-content-between align-items-center">
+      <h2 class="fw-bold fs-4">
+        <i class="bi bi-geo-alt-fill me-2"></i>
+        Wisata Desa
+      </h2>
+      <a href="{% url 'wisata_list' %}" class="btn btn-outline-success btn-sm">
+        Lihat Semua Wisata
+      </a>
+    </div>
+
+    <div class="swiper wisata-swiper">
+      <div class="swiper-wrapper">
+
+        {% for w in wisata %}
+        <div class="swiper-slide">
+          <a href="{% url 'wisata_detail' w.id %}">
+            <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+              <img src="/media/{{ w.gambar }}"
+                   style="height:200px;object-fit:cover;">
+              <div class="card-body">
+                <h6 class="fw-bold text-success">{{ w.nama }}</h6>
+                <p class="small">{{ w.deskripsi|truncatewords:20 }}</p>
+              </div>
+            </div>
+          </a>
+        </div>
+        {% endfor %}
+
+      </div>
+      <div class="swiper-pagination"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= UMKM DESA ================= -->
+<section id="umkm" class="py-5 bg-light">
+  <div class="container">
+
+    <div class="section-header mb-4 d-flex justify-content-between align-items-center">
+      <h2 class="fw-bold fs-4">
+        <i class="bi bi-shop me-2"></i>
+        UMKM Desa
+      </h2>
+      <a href="{% url 'umkm_list' %}" class="btn btn-outline-success btn-sm">
+        Lihat Semua UMKM
+      </a>
+    </div>
+
+    <div class="row g-4">
+      {% for u in umkm %}
+      <div class="col-md-4">
+        <a href="{% url 'umkm_detail' u.id %}">
+          <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+            <img src="/media/{{ u.gambar }}"
+                 style="height:200px;object-fit:cover;">
+            <div class="card-body">
+              <h6 class="fw-bold text-success">{{ u.nama_produk }}</h6>
+              <p class="small">{{ u.deskripsi|truncatewords:20 }}</p>
+            </div>
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

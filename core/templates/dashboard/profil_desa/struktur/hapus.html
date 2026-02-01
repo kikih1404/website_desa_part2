@@ -1,0 +1,10 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block content %}
+<h4>Hapus Struktur Organisasi?</h4>
+
+<form method="post">
+{% csrf_token %}
+<button class="btn btn-danger">Hapus</button>
+<a href="{% url 'dashboard_profil_desa' %}" class="btn btn-secondary">Batal</a>
+</form>
+{% endblock %}

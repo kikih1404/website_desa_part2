@@ -1,0 +1,35 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block content %}
+
+<h4>Edit Pendapatan APBD</h4>
+
+<form method="post">
+  {% csrf_token %}
+
+  <div class="mb-2">
+    <label>Tahun</label>
+    <input type="number" name="tahun"
+           value="{{ data.tahun }}"
+           class="form-control" required>
+  </div>
+
+  <div class="mb-2">
+    <label>Sumber Pendapatan</label>
+    <input type="text" name="sumber"
+           value="{{ data.sumber }}"
+           class="form-control" required>
+  </div>
+
+  <div class="mb-3">
+    <label>Jumlah</label>
+    <input type="number" name="jumlah"
+           value="{{ data.jumlah }}"
+           class="form-control" required>
+  </div>
+
+  <button class="btn btn-success">Update</button>
+  <a href="{% url 'dashboard_apbd_pendapatan_list' %}"
+     class="btn btn-secondary">Kembali</a>
+</form>
+
+{% endblock %}

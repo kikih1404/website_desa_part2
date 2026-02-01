@@ -1,0 +1,43 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block content %}
+
+<h4>Edit Belanja APBD</h4>
+
+<form method="post">
+  {% csrf_token %}
+
+  <div class="mb-2">
+    <label>Tahun</label>
+    <input type="number" name="tahun"
+           value="{{ data.tahun }}"
+           class="form-control" required>
+  </div>
+
+  <div class="mb-2">
+    <label>Bidang</label>
+    <input type="text" name="bidang"
+           value="{{ data.bidang }}"
+           class="form-control" required>
+  </div>
+
+  <div class="mb-2">
+    <label>Jumlah</label>
+    <input type="number" name="jumlah"
+           value="{{ data.jumlah }}"
+           class="form-control" required>
+  </div>
+
+  <div class="mb-3">
+    <label>Persentase (%)</label>
+    <input type="number" step="0.01"
+           name="persentase"
+           value="{{ data.persentase }}"
+           class="form-control" required>
+  </div>
+
+  <button class="btn btn-success">Update</button>
+  <a href="{% url 'dashboard_apbd_belanja_list' %}"
+     class="btn btn-secondary">Kembali</a>
+</form>
+
+{% endblock %}

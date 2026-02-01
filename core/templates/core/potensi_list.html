@@ -1,0 +1,92 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="bg-light py-5">
+  <div class="container">
+
+    <!-- HEADER HALAMAN -->
+    <div class="section-header mb-4">
+      <h2>
+        <i class="bi bi-tree"></i>
+        Potensi Desa Situhiang
+      </h2>
+    </div>
+
+    <!-- SUBTITLE (UX untuk warga) -->
+    <p class="text-muted mb-5">
+      Potensi unggulan Desa Situhiang di bidang pertanian, pariwisata, ekonomi kreatif,
+      dan pemberdayaan masyarakat.
+    </p>
+
+    <!-- GRID POTENSI -->
+    <div class="row g-4">
+
+      {% for p in potensi %}
+      <div class="col-md-6 col-lg-4">
+
+        <a href="{% url 'potensi_detail' p.id %}" class="text-decoration-none">
+
+          <div class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden card-hover">
+
+            <!-- GAMBAR -->
+            {% if p.gambar %}
+            <div style="height:220px;overflow:hidden;">
+              <img src="/media/{{ p.gambar }}"
+                   class="w-100 h-100"
+                   style="object-fit:cover;">
+            </div>
+            {% endif %}
+
+            <div class="card-body">
+
+              <!-- JUDUL -->
+              <h5 class="fw-bold text-success mb-2">
+                {{ p.judul }}
+              </h5>
+
+              <!-- DESKRIPSI RINGKAS -->
+              <p class="small text-muted mb-3">
+                {{ p.deskripsi|truncatewords:25 }}
+              </p>
+
+              <!-- TAG/KATEGORI (jika ada) -->
+              {% if p.kategori %}
+              <span class="badge bg-success">
+                {{ p.kategori }}
+              </span>
+              {% endif %}
+
+              <div class="mt-3">
+                <span class="small text-success fw-semibold">
+                  Lihat detail →
+                </span>
+              </div>
+
+            </div>
+          </div>
+
+        </a>
+
+      </div>
+
+      {% empty %}
+      <div class="col-12 text-center">
+        <p class="text-muted">Belum ada data potensi desa.</p>
+      </div>
+      {% endfor %}
+
+    </div>
+
+    <!-- TOMBOL KEMBALI -->
+    <div class="text-center mt-5">
+      <a href="{% url 'beranda' %}" class="btn btn-outline-success">
+        ← Kembali ke Beranda
+      </a>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

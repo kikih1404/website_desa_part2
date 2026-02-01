@@ -1,0 +1,121 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="bg-light">
+  <div class="container">
+
+    <div class="section-header mb-4">
+      <h2>
+        <i class="bi bi-newspaper"></i>
+        Berita Desa Situhiang
+      </h2>
+    </div>
+
+    <!-- ============ SEARCH + FILTER ============ -->
+    <div class="row mb-4 g-3 align-items-center">
+
+      <!-- SEARCH -->
+      <div class="col-md-6">
+        <form method="get">
+          <div class="input-group">
+            <input type="text" name="q" class="form-control"
+                   placeholder="Cari berita..."
+                   value="{{ request.GET.q }}">
+            <button class="btn btn-success" type="submit">
+              <i class="bi bi-search"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- FILTER KATEGORI -->
+    <!--<div class="col-md-6 text-md-end">
+        <form method="get">
+          <select name="kategori"
+                  class="form-select w-auto d-inline-block"
+                  onchange="this.form.submit()">
+
+            <option value="semua" {% if kategori_aktif == "semua" %}selected{% endif %}>
+              Semua Kategori
+            </option>
+
+            {% for k in kategori_list %}
+            <option value="{{ k }}" {% if kategori_aktif == k %}selected{% endif %}>
+              {{ k }}
+            </option>
+            {% endfor %}
+          </select>
+        </form>
+      </div>
+    </div> -->
+
+    <!-- GRID BERITA MODERN -->
+    <div class="row g-4">
+
+      {% for b in berita %}
+      <div class="col-md-6 col-lg-4">
+
+        <a href="{% url 'berita_detail' b.id %}" class="text-decoration-none">
+
+          <div class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden card-hover">
+
+            <!-- GAMBAR -->
+            <div style="height:220px;overflow:hidden;">
+              <img src="/media/{{ b.gambar }}"
+                   class="w-100 h-100"
+                   style="object-fit:cover;">
+            </div>
+
+            <!-- BADGE KATEGORI + TANGGAL -->
+            <div class="position-absolute top-0 end-0 m-2">
+              <span class="badge bg-success me-1">
+                {{ b.kategori }}
+              </span>
+              <span class="badge bg-dark">
+                {{ b.tanggal }}
+              </span>
+            </div>
+
+            <div class="card-body">
+
+              <h6 class="fw-bold text-dark">
+                {{ b.judul }}
+              </h6>
+
+              <p class="small text-muted">
+                {{ b.isi|truncatewords:25 }}
+              </p>
+
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <span class="small text-success fw-semibold">
+                  Baca selengkapnya →
+                </span>
+              </div>
+
+            </div>
+
+          </div>
+
+        </a>
+
+      </div>
+      {% empty %}
+      <div class="col-12 text-center">
+        <p class="text-muted">Belum ada berita tersedia.</p>
+      </div>
+      {% endfor %}
+
+    </div>
+
+    <div class="text-center mt-5">
+      <a href="{% url 'beranda' %}" class="btn btn-outline-success">
+        ← Kembali ke Beranda
+      </a>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

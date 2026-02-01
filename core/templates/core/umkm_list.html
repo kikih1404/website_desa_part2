@@ -1,0 +1,99 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="bg-light py-5">
+  <div class="container">
+
+    <!-- HEADER HALAMAN -->
+    <div class="section-header mb-4">
+      <h2>
+        <i class="bi bi-shop"></i>
+        UMKM Desa Situhiang
+      </h2>
+    </div>
+
+    <!-- SUBTITLE (UX untuk warga) -->
+    <p class="text-muted mb-5">
+      Produk dan usaha unggulan masyarakat Desa Situhiang sebagai bentuk
+      pemberdayaan ekonomi lokal dan kemandirian desa.
+    </p>
+
+    <!-- GRID UMKM -->
+    <div class="row g-4">
+
+      {% for u in umkm %}
+      <div class="col-md-6 col-lg-4">
+
+        <a href="{% url 'umkm_detail' u.id %}" class="text-decoration-none">
+
+          <div class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden card-hover">
+
+            <!-- GAMBAR PRODUK -->
+            {% if u.gambar %}
+            <div style="height:220px;overflow:hidden;">
+              <img src="/media/{{ u.gambar }}"
+                   class="w-100 h-100"
+                   style="object-fit:cover;">
+            </div>
+            {% endif %}
+
+            <div class="card-body">
+
+              <!-- NAMA PRODUK -->
+              <h5 class="fw-bold text-success mb-2">
+                {{ u.nama_produk }}
+              </h5>
+
+              <!-- DESKRIPSI RINGKAS -->
+              <p class="small text-muted mb-3">
+                {{ u.deskripsi|truncatewords:25 }}
+              </p>
+
+              <!-- KATEGORI (jika ada) -->
+              {% if u.kategori %}
+              <span class="badge bg-success mb-2">
+                {{ u.kategori }}
+              </span>
+              {% endif %}
+
+              <!-- HARGA (jika ada) -->
+              {% if u.harga %}
+              <p class="fw-semibold text-dark mb-0">
+                Rp {{ u.harga|floatformat:0 }}
+              </p>
+              {% endif %}
+
+              <div class="mt-3">
+                <span class="small text-success fw-semibold">
+                  Lihat detail →
+                </span>
+              </div>
+
+            </div>
+          </div>
+
+        </a>
+
+      </div>
+
+      {% empty %}
+      <div class="col-12 text-center">
+        <p class="text-muted">Belum ada data UMKM tersedia.</p>
+      </div>
+      {% endfor %}
+
+    </div>
+
+    <!-- TOMBOL KEMBALI -->
+    <div class="text-center mt-5">
+      <a href="{% url 'beranda' %}" class="btn btn-outline-success">
+        ← Kembali ke Beranda
+      </a>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

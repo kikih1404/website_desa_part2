@@ -1,0 +1,112 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% load humanize %}
+
+{% block content %}
+<section class="py-5 bg-light">
+  <div class="container">
+
+    <h2 class="fw-bold mb-4">
+      <i class="bi bi-cash-stack"></i>
+      APBDes Desa
+    </h2>
+
+    <!-- ===== PILIH TAHUN ===== -->
+    <form method="get" class="mb-4">
+      <select name="tahun" class="form-select w-auto" onchange="this.form.submit()">
+        {% for t in tahun_list %}
+          <option value="{{ t }}" {% if t == tahun_dipilih %}selected{% endif %}>
+            Tahun {{ t }}
+          </option>
+        {% endfor %}
+      </select>
+    </form>
+
+    {% if summary %}
+    <!-- ===== KPI ===== -->
+    <div class="row g-4 mb-5 text-center justify-content-center">
+
+      <div class="col-md-4">
+        <div class="card p-3 shadow-sm h-100">
+          <h5 class="fw-semibold">Pendapatan Desa</h5>
+          <strong class="text-success fs-5">
+            Rp {{ summary.pendapatan|intcomma }}
+          </strong>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card p-3 shadow-sm h-100">
+          <h5 class="fw-semibold">Belanja Desa</h5>
+          <strong class="text-danger fs-5">
+            Rp {{ summary.belanja|intcomma }}
+          </strong>
+        </div>
+      </div>
+
+    </div>
+    {% endif %}
+
+    <!-- ===== CHART ===== -->
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="card p-4 shadow-sm h-100">
+          <h5 class="fw-bold mb-3">Rincian Pendapatan Desa</h5>
+          <canvas id="pendapatanChart"></canvas>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card p-4 shadow-sm h-100">
+          <h5 class="fw-bold mb-3">Rincian Belanja Desa</h5>
+          <canvas id="belanjaChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{{ pendapatan|json_script:"pendapatanData" }}
+{{ belanja|json_script:"belanjaData" }}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const pendapatan = JSON.parse(
+  document.getElementById('pendapatanData').textContent
+);
+const belanja = JSON.parse(
+  document.getElementById('belanjaData').textContent
+);
+
+/* ===== CHART PENDAPATAN ===== */
+new Chart(document.getElementById('pendapatanChart'), {
+  type: 'bar',
+  data: {
+    labels: pendapatan.map(p => p.sumber),
+    datasets: [{
+      label: 'Jumlah Pendapatan',
+      data: pendapatan.map(p => p.jumlah),
+    }]
+  },
+  options: {
+    responsive: true
+  }
+});
+
+/* ===== CHART BELANJA ===== */
+new Chart(document.getElementById('belanjaChart'), {
+  type: 'pie',
+  data: {
+    labels: belanja.map(b => b.bidang),
+    datasets: [{
+      label: 'Jumlah Belanja',
+      data: belanja.map(b => b.jumlah),
+    }]
+  },
+  options: {
+    responsive: true
+  }
+});
+</script>
+{% endblock %}

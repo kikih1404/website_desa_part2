@@ -1,0 +1,18 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block content %}
+
+<h4>Hapus Belanja</h4>
+
+<div class="alert alert-danger">
+  Yakin ingin menghapus belanja:
+  <strong>{{ data.bidang }}</strong> ({{ data.tahun }})?
+</div>
+
+<form method="post">
+  {% csrf_token %}
+  <button class="btn btn-danger">Ya, Hapus</button>
+  <a href="{% url 'dashboard_apbd_belanja_list' %}"
+     class="btn btn-secondary">Batal</a>
+</form>
+
+{% endblock %}

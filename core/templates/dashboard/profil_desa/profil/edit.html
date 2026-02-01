@@ -1,0 +1,25 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block content %}
+<h4>Profil Desa</h4>
+
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+
+  <label>Nama Desa</label>
+  <input type="text" name="nama_desa" class="form-control mb-2"
+         value="{{ data.nama_desa|default:'' }}" required>
+
+  <label>Nama Kepala Desa</label>
+  <input type="text" name="nama_kepala" class="form-control mb-2"
+         value="{{ data.nama_kepala|default:'' }}">
+
+  <label>Sambutan Kepala Desa</label>
+  <textarea name="sambutan" class="form-control mb-2" rows="4">{{ data.sambutan|default:'' }}</textarea>
+
+  <label>Foto Kepala Desa</label>
+  <input type="file" name="foto" class="form-control mb-3">
+
+  <button class="btn btn-primary">Simpan</button>
+  <a href="{% url 'dashboard_profil_desa' %}" class="btn btn-secondary">Kembali</a>
+</form>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% block content %}
+<h3>Edit Galeri</h3>
+
+<form method="post" enctype="multipart/form-data">
+{% csrf_token %}
+
+<input type="text" name="judul" value="{{ data.judul }}" class="form-control mb-2">
+
+<textarea name="keterangan" class="form-control mb-2">{{ data.keterangan }}</textarea>
+
+<select name="tipe" class="form-control mb-2">
+    <option value="foto" {% if data.tipe == "foto" %}selected{% endif %}>Foto</option>
+    <option value="video" {% if data.tipe == "video" %}selected{% endif %}>Video</option>
+</select>
+
+{% if data.file %}
+    <p>File saat ini:
+        <a href="{{ data.file.url }}" target="_blank">Lihat</a>
+    </p>
+{% endif %}
+
+<input type="file" name="file" class="form-control mb-2">
+
+<input type="text" name="link" value="{{ data.link }}" class="form-control mb-2">
+
+<button class="btn btn-primary">Update</button>
+<a href="{% url 'dashboard_galeri_list' %}" class="btn btn-secondary">Kembali</a>
+</form>
+{% endblock %}

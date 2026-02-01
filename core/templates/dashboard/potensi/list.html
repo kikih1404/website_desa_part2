@@ -1,0 +1,39 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% block content %}
+<h3>Data Potensi Desa</h3>
+
+<a href="{% url 'dashboard_potensi_tambah' %}" class="btn btn-primary mb-3">
++ Tambah Potensi
+</a>
+
+<table class="table table-bordered">
+<tr>
+<th>No</th>
+<th>Judul</th>
+<th>Gambar</th>
+<th>Aksi</th>
+</tr>
+
+{% for d in data %}
+<tr>
+<td>{{ forloop.counter }}</td>
+<td>{{ d.judul }}</td>
+<td>
+{% if d.gambar %}
+<img src="{{ d.gambar.url }}" width="80">
+{% else %}
+-
+{% endif %}
+</td>
+<td>
+<a href="{% url 'dashboard_potensi_edit' d.id %}" class="btn btn-warning btn-sm">Edit</a>
+<a href="{% url 'dashboard_potensi_hapus' d.id %}" class="btn btn-danger btn-sm">Hapus</a>
+</td>
+</tr>
+{% empty %}
+<tr>
+<td colspan="4" class="text-center">Belum ada data</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

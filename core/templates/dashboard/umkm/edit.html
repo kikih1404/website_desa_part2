@@ -1,0 +1,28 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% block content %}
+<h3>Edit UMKM</h3>
+
+<form method="post" enctype="multipart/form-data">
+{% csrf_token %}
+
+<input name="nama_produk" value="{{ data.nama_produk }}" class="form-control mb-2">
+
+<textarea name="deskripsi" class="form-control mb-2">{{ data.deskripsi }}</textarea>
+
+<input type="number" name="harga" value="{{ data.harga }}" class="form-control mb-2">
+
+<input name="nama_penjual" value="{{ data.nama_penjual }}" class="form-control mb-2">
+
+<input name="kontak_penjual" value="{{ data.kontak_penjual }}" class="form-control mb-2">
+
+{% if data.gambar %}
+<p>Gambar saat ini:</p>
+<img src="{{ data.gambar.url }}" width="120">
+{% endif %}
+
+<input type="file" name="gambar" class="form-control mb-2">
+
+<button class="btn btn-primary">Update</button>
+<a href="{% url 'dashboard_umkm_list' %}" class="btn btn-secondary">Kembali</a>
+</form>
+{% endblock %}

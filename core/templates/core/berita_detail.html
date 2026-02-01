@@ -1,0 +1,83 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="bg-light py-5">
+  <div class="container">
+
+    <!-- BREADCRUMB SEDERHANA -->
+    <nav aria-label="breadcrumb" class="mb-4">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="{% url 'beranda' %}" class="text-success text-decoration-none">Beranda</a>
+        </li>
+        <li class="breadcrumb-item">
+          <a href="{% url 'berita_list' %}" class="text-success text-decoration-none">Berita</a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">
+          Detail
+        </li>
+      </ol>
+    </nav>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-9">
+
+        <article class="card shadow-sm border-0 rounded-4 overflow-hidden">
+
+          <!-- HEADER GAMBAR BERITA -->
+          {% if berita.gambar %}
+          <div style="height:420px;overflow:hidden;">
+            <img src="/media/{{ berita.gambar }}"
+                 class="w-100 h-100"
+                 style="object-fit:cover;">
+          </div>
+          {% endif %}
+
+          <div class="card-body p-4 p-md-5">
+
+            <!-- META INFORMASI -->
+            <div class="d-flex flex-wrap gap-2 mb-3 align-items-center">
+              <span class="badge bg-success">
+                {{ berita.kategori }}
+              </span>
+              <span class="text-muted small">
+                <i class="bi bi-calendar-event"></i>
+                {{ berita.tanggal }}
+              </span>
+              <span class="text-muted small">
+                <i class="bi bi-person-circle"></i>
+                {{ berita.penulis }}
+              </span>
+            </div>
+
+            <!-- JUDUL -->
+            <h2 class="fw-bold mb-3">
+              {{ berita.judul }}
+            </h2>
+
+            <hr>
+
+            <!-- ISI BERITA (NYAMAN DIBACA) -->
+            <div class="fs-6 lh-lg text-dark">
+              {{ berita.isi|linebreaks }}
+            </div>
+
+          </div>
+        </article>
+
+        <!-- TOMBOL KEMBALI -->
+        <div class="text-center mt-4">
+          <a href="{% url 'berita_list' %}" class="btn btn-outline-success">
+            ← Kembali ke Daftar Berita
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

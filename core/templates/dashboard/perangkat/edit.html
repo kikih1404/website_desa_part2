@@ -1,0 +1,21 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% block content %}
+<h3>Edit Perangkat Desa</h3>
+
+<form method="post" enctype="multipart/form-data">
+{% csrf_token %}
+
+<input name="nama" value="{{ data.nama }}" class="form-control mb-2">
+<input name="jabatan" value="{{ data.jabatan }}" class="form-control mb-2">
+
+{% if data.foto %}
+<p>Foto saat ini:</p>
+<img src="{{ data.foto.url }}" width="120">
+{% endif %}
+
+<input type="file" name="foto" class="form-control mb-2">
+
+<button class="btn btn-primary">Update</button>
+<a href="{% url 'dashboard_perangkat_list' %}" class="btn btn-secondary">Kembali</a>
+</form>
+{% endblock %}

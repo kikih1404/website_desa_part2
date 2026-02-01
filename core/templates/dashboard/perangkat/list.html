@@ -1,0 +1,39 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% block content %}
+<h3>Perangkat Desa</h3>
+
+<a href="{% url 'dashboard_perangkat_tambah' %}" class="btn btn-primary mb-3">
++ Tambah Perangkat
+</a>
+
+<table class="table table-bordered">
+<tr>
+<th>No</th>
+<th>Nama</th>
+<th>Jabatan</th>
+<th>Foto</th>
+<th>Aksi</th>
+</tr>
+
+{% for d in data %}
+<tr>
+<td>{{ forloop.counter }}</td>
+<td>{{ d.nama }}</td>
+<td>{{ d.jabatan }}</td>
+<td>
+{% if d.foto %}
+<img src="{{ d.foto.url }}" width="80">
+{% else %}
+-
+{% endif %}
+</td>
+<td>
+<a href="{% url 'dashboard_perangkat_edit' d.id %}" class="btn btn-warning btn-sm">Edit</a>
+<a href="{% url 'dashboard_perangkat_hapus' d.id %}" class="btn btn-danger btn-sm">Hapus</a>
+</td>
+</tr>
+{% empty %}
+<tr><td colspan="5" class="text-center">Belum ada data</td></tr>
+{% endfor %}
+</table>
+{% endblock %}

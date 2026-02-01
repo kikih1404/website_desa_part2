@@ -1,0 +1,24 @@
+{% extends 'dashboard/base_dashboard.html' %}
+{% block content %}
+<h3>Edit Wisata</h3>
+
+<form method="post" enctype="multipart/form-data">
+{% csrf_token %}
+
+<input name="nama" value="{{ data.nama }}" class="form-control mb-2">
+
+<textarea name="deskripsi" class="form-control mb-2">{{ data.deskripsi }}</textarea>
+
+<input type="date" name="tanggal" value="{{ data.tanggal|date:'Y-m-d' }}" class="form-control mb-2">
+
+{% if data.gambar %}
+<p>Gambar saat ini:</p>
+<img src="{{ data.gambar.url }}" width="120">
+{% endif %}
+
+<input type="file" name="gambar" class="form-control mb-2">
+
+<button class="btn btn-primary">Update</button>
+<a href="{% url 'dashboard_wisata_list' %}" class="btn btn-secondary">Kembali</a>
+</form>
+{% endblock %}

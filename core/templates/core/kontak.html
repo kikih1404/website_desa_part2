@@ -1,0 +1,151 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<!-- ===== HEADER HALAMAN ===== -->
+<section class="bg-light py-5">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-2">Kontak Desa</h2>
+    <p class="text-muted mb-0">
+      {{ pengaturan.deskripsi_singkat }}
+    </p>
+  </div>
+</section>
+
+<!-- ===== KONTEN UTAMA ===== -->
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- ===== INFORMASI KONTAK ===== -->
+      <div class="col-lg-5">
+        <div class="card shadow-sm border-0 h-100">
+          <div class="card-body p-4">
+            <h5 class="fw-bold mb-4">
+              <i class="bi bi-info-circle-fill text-success"></i>
+              Informasi Kontak
+            </h5>
+
+            <p class="mb-3">
+              <i class="bi bi-geo-alt-fill text-success"></i>
+              <strong>Alamat:</strong><br>
+              {{ pengaturan.alamat_lengkap }}
+            </p>
+
+            <p class="mb-3">
+              <i class="bi bi-telephone-fill text-success"></i>
+              <strong>Telepon:</strong><br>
+              {{ pengaturan.telepon }}
+            </p>
+
+            <p class="mb-4">
+              <i class="bi bi-envelope-fill text-success"></i>
+              <strong>Email:</strong><br>
+              {{ pengaturan.email }}
+            </p>
+
+            <!-- ===== MEDIA SOSIAL ===== -->
+            <div class="d-flex gap-2">
+              {% if pengaturan.link_facebook %}
+              <a href="{{ pengaturan.link_facebook }}" target="_blank"
+                 class="btn btn-outline-primary btn-sm">
+                <i class="bi bi-facebook"></i>
+              </a>
+              {% endif %}
+
+              {% if pengaturan.link_instagram %}
+              <a href="{{ pengaturan.link_instagram }}" target="_blank"
+                 class="btn btn-outline-danger btn-sm">
+                <i class="bi bi-instagram"></i>
+              </a>
+              {% endif %}
+
+              {% if pengaturan.link_whatsapp %}
+              <a href="https://wa.me/{{ pengaturan.link_whatsapp }}"
+                 class="btn btn-outline-success btn-sm">
+                <i class="bi bi-whatsapp"></i>
+              </a>
+              {% endif %}
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== PETA LOKASI ===== -->
+      <div class="col-lg-7">
+        <div class="card shadow-sm border-0 h-100">
+          <div class="card-body p-0">
+            <div class="ratio ratio-16x9">
+              {{ pengaturan.embed_peta|safe }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== FORM PENGADUAN MASYARAKAT ===== -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+
+        <div class="card shadow-sm border-0">
+          <div class="card-body p-4">
+            <h5 class="fw-bold mb-4 text-center">
+              <i class="bi bi-chat-dots-fill text-success"></i>
+              Pengaduan / Aspirasi Masyarakat
+            </h5>
+
+            <form method="post">
+              {% csrf_token %}
+
+              <div class="mb-3">
+                <label class="form-label">Nama</label>
+                <input type="text" name="nama" class="form-control" required>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Email</label>
+                  <input type="email" name="email" class="form-control">
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">No. Telepon</label>
+                  <input type="text" name="telepon" class="form-control">
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Judul Pengaduan</label>
+                <input type="text" name="judul" class="form-control" required>
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label">Isi Pengaduan</label>
+                <textarea name="isi" rows="4" class="form-control" required></textarea>
+              </div>
+
+              <div class="text-end">
+                <button type="submit" class="btn btn-success">
+                  <i class="bi bi-send-fill"></i> Kirim Pengaduan
+                </button>
+              </div>
+
+            </form>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===== END FORM PENGADUAN ===== -->
+
+
+{% endblock %}
